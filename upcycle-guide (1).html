@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upcycling Guide - Transform Waste into Worth</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            animation: fadeIn 1s ease-in;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .material-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .material-card:hover {
+            transform: translateY(-10px) rotate(2deg);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+
+        .material-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .material-card:hover .material-icon {
+            transform: scale(1.2) rotate(-5deg);
+        }
+
+        .material-card.selected {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .material-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .material-name {
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .guide-section {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            display: none;
+            animation: slideUp 0.5s ease;
+        }
+
+        .guide-section.active {
+            display: block;
+        }
+
+        .guide-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .guide-header .icon {
+            font-size: 4em;
+            margin-right: 20px;
+        }
+
+        .guide-title {
+            flex: 1;
+        }
+
+        .guide-title h2 {
+            font-size: 2.5em;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .guide-title .tagline {
+            color: #666;
+            font-style: italic;
+        }
+
+        .project-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: #f0f0f0;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .tab-btn:hover {
+            background: #e0e0e0;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .project-content {
+            display: none;
+        }
+
+        .project-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .difficulty {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .difficulty.easy {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .difficulty.medium {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .difficulty.hard {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section h3 {
+            color: #667eea;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .section h3::before {
+            content: '▸';
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+
+        .materials-list, .steps-list, .tips-list {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .materials-list li, .tips-list li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .step {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #764ba2;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .step-number {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            font-weight: bold;
+            margin-right: 15px;
+            font-size: 1.1em;
+        }
+
+        .step-content {
+            display: inline-block;
+            vertical-align: top;
+            width: calc(100% - 60px);
+        }
+
+        .back-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .back-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            .materials-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+
+            .guide-section {
+                padding: 20px;
+            }
+
+            .guide-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .guide-title h2 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>♻️ Upcycling Guide</h1>
+            <p class="subtitle">Transform waste into wonderful creations</p>
+        </header>
+
+        <div id="materialSelection" class="materials-grid">
+            <!-- Material cards will be generated by JavaScript -->
+        </div>
+
+        <div id="guideSection" class="guide-section">
+            <!-- Guide content will be loaded here -->
+        </div>
+    </div>
+
+    <script>
+        const materials = {
+            bottles: {
+                name: 'Plastic Bottles',
+                icon: '🍾',
+                tagline: 'From beverage to beautiful',
+                projects: {
+                    planter: {
+                        name: 'Hanging Planter',
+                        difficulty: 'easy',
+                        materials: [
+                            'Clean plastic bottle (2-liter works best)',
+                            'Scissors or craft knife',
+                            'String or rope (3-4 feet)',
+                            'Potting soil',
+                            'Small plants or seeds',
+                            'Paint or markers (optional)'
+                        ],
+                        steps: [
+                            'Clean the bottle thoroughly and remove all labels.',
+                            'Cut the bottle in half horizontally. You can use either the top or bottom half.',
+                            'Poke 3-4 small drainage holes in the bottom using a heated nail or drill.',
+                            'Make two holes on opposite sides near the rim for hanging.',
+                            'Thread the rope through the holes and tie secure knots.',
+                            'Decorate the outside with paint, markers, or fabric if desired.',
+                            'Fill with potting soil and plant your seeds or small plants.',
+                            'Hang in a sunny spot and water regularly!'
+                        ],
+                        tips: [
+                            'Use the bottom half for succulents as they need less water',
+                            'Paint the bottle with acrylic paint for a more finished look',
+                            'Group multiple planters at different heights for visual interest',
+                            'Consider using colored bottles for a vibrant garden display'
+                        ]
+                    },
+                    organizer: {
+                        name: 'Desk Organizer',
+                        difficulty: 'easy',
+                        materials: [
+                            '3-5 plastic bottles of various sizes',
+                            'Scissors',
+                            'Hot glue gun or strong adhesive',
+                            'Cardboard base (8x12 inches)',
+                            'Decorative paper or fabric',
+                            'Mod Podge or white glue'
+                        ],
+                        steps: [
+                            'Cut bottles at different heights (3-6 inches from the bottom).',
+                            'Sand the cut edges with sandpaper to smooth them out.',
+                            'Arrange bottles on cardboard base to plan your layout.',
+                            'Wrap each bottle section with decorative paper or fabric.',
+                            'Secure the covering with Mod Podge, smoothing out bubbles.',
+                            'Once dry, glue bottles to the cardboard base using hot glue.',
+                            'Cover the cardboard base edges with decorative tape or fabric.',
+                            'Let everything dry completely before using for pens, scissors, etc.'
+                        ],
+                        tips: [
+                            'Use bottles of varying heights for visual interest',
+                            'Metallic spray paint creates a modern, professional look',
+                            'Add small labels to identify what goes in each compartment',
+                            'Felt lining inside prevents items from making noise'
+                        ]
+                    },
+                    birdfeeder: {
+                        name: 'Bird Feeder',
+                        difficulty: 'medium',
+                        materials: [
+                            '2-liter plastic bottle',
+                            '2 wooden spoons or dowels',
+                            'Craft knife or drill',
+                            'String or wire for hanging',
+                            'Bird seed',
+                            'Waterproof sealant (optional)'
+                        ],
+                        steps: [
+                            'Clean and dry the bottle completely.',
+                            'Mark two sets of holes opposite each other, about 3 inches from bottom.',
+                            'Cut small holes for spoon handles to slide through (just above the marks).',
+                            'Cut larger holes (about 1 inch) just above where spoon bowls will rest.',
+                            'Insert wooden spoons through the bottle - handle on one side, bowl on other.',
+                            'Make a small hole in the bottle cap for hanging string.',
+                            'Thread strong string or wire through the cap hole and tie securely.',
+                            'Fill with bird seed through the top opening.',
+                            'Replace cap and hang from a tree branch in your garden.'
+                        ],
+                        tips: [
+                            'Apply waterproof sealant around holes to prevent leaking in rain',
+                            'Clean and refill weekly to keep birds healthy',
+                            'Position in a visible spot so you can enjoy watching the birds',
+                            'Different seeds attract different bird species'
+                        ]
+                    }
+                }
+            },
+            clothes: {
+                name: 'Old Clothes',
+                icon: '👕',
+                tagline: 'Fabric gets a second chance',
+                projects: {
+                    totebag: {
+                        name: 'Tote Bag',
+                        difficulty: 'medium',
+                        materials: [
+                            'Old t-shirt (larger sizes work better)',
+                            'Scissors',
+                            'Needle and thread or sewing machine',
+                            'Pins',
+                            'Ruler or measuring tape'
+                        ],
+                        steps: [
+                            'Lay the t-shirt flat and cut off the sleeves along the seam.',
+                            'Cut a deeper scoop neck for the bag opening (trace a bowl for even curves).',
+                            'Turn the shirt inside out.',
+                            'Pin the bottom hem together, ensuring sides are aligned.',
+                            'Sew a straight stitch across the bottom, about 1 inch from the edge.',
+                            'For extra strength, sew a second line of stitching parallel to the first.',
+                            'Turn the bag right-side out.',
+                            'Tie the fringe at the bottom in knots for a no-sew alternative (cut 1-inch strips first).'
+                        ],
+                        tips: [
+                            'Use t-shirts with fun graphics for personality',
+                            'Reinforce handles with extra stitching for heavy loads',
+                            'Add an inner pocket using another piece of fabric',
+                            'Decorate with patches, embroidery, or fabric paint'
+                        ]
+                    },
+                    pillow: {
+                        name: 'Decorative Pillow',
+                        difficulty: 'easy',
+                        materials: [
+                            'Old sweater or flannel shirt',
+                            'Pillow stuffing or old pillow insert',
+                            'Needle and thread',
+                            'Scissors',
+                            'Pins',
+                            'Buttons or zipper (optional)'
+                        ],
+                        steps: [
+                            'Cut the sweater/shirt to create two square or rectangular pieces of equal size.',
+                            'Place the pieces together with the "good" sides facing inward.',
+                            'Pin around three sides, leaving one side open.',
+                            'Sew along the pinned edges with a 1/2 inch seam allowance.',
+                            'Turn the cover right-side out through the open side.',
+                            'Stuff firmly with filling or insert an old pillow.',
+                            'Fold in the raw edges of the opening and pin closed.',
+                            'Stitch the opening closed by hand using a ladder stitch for invisible seam.'
+                        ],
+                        tips: [
+                            'Cable-knit sweaters create beautiful textured pillows',
+                            'Use the buttons from a cardigan as decorative closures',
+                            'Mix and match different fabric textures for visual interest',
+                            'Add a zipper for removable, washable covers'
+                        ]
+                    },
+                    quilt: {
+                        name: 'Memory Quilt',
+                        difficulty: 'hard',
+                        materials: [
+                            'Multiple old clothing items (t-shirts, jeans, dresses)',
+                            'Fabric scissors',
+                            'Rotary cutter and mat (optional)',
+                            'Sewing machine',
+                            'Batting material',
+                            'Backing fabric',
+                            'Quilting pins',
+                            'Ruler and marking chalk'
+                        ],
+                        steps: [
+                            'Wash and iron all fabric pieces to pre-shrink.',
+                            'Cut fabrics into uniform squares (12x12 inches is standard).',
+                            'Arrange squares in a pleasing pattern and take a photo for reference.',
+                            'Sew squares together in rows with 1/4 inch seams, right sides together.',
+                            'Press seams open with an iron after each row.',
+                            'Sew the rows together to complete the quilt top.',
+                            'Layer backing fabric (face down), batting, and quilt top (face up).',
+                            'Pin all layers together and quilt by sewing diagonal or grid lines.',
+                            'Trim edges even and bind with fabric strips sewn all around.'
+                        ],
+                        tips: [
+                            'Use clothes with sentimental value for a meaningful keepsake',
+                            'Embroider names or dates on special squares',
+                            'Start with a smaller lap quilt before attempting bed-size',
+                            'Consider having it professionally quilted for complex patterns'
+                        ]
+                    }
+                }
+            },
+            glass: {
+                name: 'Glass Jars',
+                icon: '🫙',
+                tagline: 'Clear beauty from containers',
+                projects: {
+                    terrarium: {
+                        name: 'Mini Terrarium',
+                        difficulty: 'easy',
+                        materials: [
+                            'Clean glass jar with lid (mason jars work great)',
+                            'Small pebbles or gravel',
+                            'Activated charcoal',
+                            'Potting soil',
+                            'Small plants (succulents, moss, or ferns)',
+                            'Decorative stones or figurines',
+                            'Spray bottle with water'
+                        ],
+                        steps: [
+                            'Clean the jar thoroughly and let it dry completely.',
+                            'Add a 1-inch layer of pebbles for drainage.',
+                            'Add a thin layer (1/2 inch) of activated charcoal to prevent odors.',
+                            'Add 2-3 inches of potting soil appropriate for your plants.',
+                            'Make small holes in the soil for each plant.',
+                            'Carefully place plants in the holes and pat soil around roots.',
+                            'Add decorative elements like small stones, moss, or tiny figurines.',
+                            'Mist lightly with water and place lid on loosely (or leave open for succulents).'
+                        ],
+                        tips: [
+                            'Use closed terrariums for moisture-loving plants like ferns',
+                            'Open terrariums work better for succulents and cacti',
+                            'Place in indirect sunlight to avoid cooking the plants',
+                            'Only water when soil feels dry to the touch'
+                        ]
+                    },
+                    lantern: {
+                        name: 'Decorative Lantern',
+                        difficulty: 'medium',
+                        materials: [
+                            'Glass jar (any size)',
+                            'Wire (18-20 gauge)',
+                            'Wire cutters and pliers',
+                            'Glass paint or tissue paper',
+                            'Mod Podge (if using tissue paper)',
+                            'Tea light candle or LED light',
+                            'Sandpaper (optional)'
+                        ],
+                        steps: [
+                            'Clean the jar and remove all labels and adhesive.',
+                            'If using tissue paper: tear into small pieces and apply with Mod Podge.',
+                            'If using glass paint: apply designs directly to the outside of jar.',
+                            'Let decoration dry completely (24 hours for paint).',
+                            'Cut a piece of wire long enough to wrap around the jar neck twice.',
+                            'Wrap wire around neck and twist to secure, creating a collar.',
+                            'Cut another piece of wire for the handle and attach to the collar.',
+                            'Twist the handle wire securely and shape it into an arch.',
+                            'Place a tea light or LED candle inside and hang or display.'
+                        ],
+                        tips: [
+                            'Use LED candles for safety, especially with paper decorations',
+                            'Metallic paints create a beautiful stained-glass effect',
+                            'Group multiple lanterns for dramatic outdoor lighting',
+                            'Add beads or wire wrapping for extra decoration'
+                        ]
+                    },
+                    organizer: {
+                        name: 'Bathroom Organizer',
+                        difficulty: 'easy',
+                        materials: [
+                            '3-4 glass jars of similar size',
+                            'Wooden board or tray',
+                            'Hose clamps or metal straps',
+                            'Screws and screwdriver',
+                            'Paint or stain for wood (optional)',
+                            'Sandpaper',
+                            'Labels (optional)'
+                        ],
+                        steps: [
+                            'Sand the wooden board smooth and apply paint or stain if desired.',
+                            'Let the board dry completely.',
+                            'Arrange jars on the board to determine spacing.',
+                            'Mark positions where you\'ll attach the hose clamps.',
+                            'Attach hose clamps to the board using screws.',
+                            'Slide jars into the clamps and tighten until secure but not too tight.',
+                            'Add labels to jars if desired (chalkboard paint works great).',
+                            'Mount on wall using brackets or use freestanding on a counter.'
+                        ],
+                        tips: [
+                            'Perfect for cotton balls, swabs, bath salts, and cosmetics',
+                            'Use uniform jars for a cleaner, more organized look',
+                            'Add hooks to the board for hanging items',
+                            'Seal wood with polyurethane for moisture resistance'
+                        ]
+                    }
+                }
+            },
+            cardboard: {
+                name: 'Cardboard Boxes',
+                icon: '📦',
+                tagline: 'Boxes become anything',
+                projects: {
+                    storage: {
+                        name: 'Fabric Storage Boxes',
+                        difficulty: 'medium',
+                        materials: [
+                            'Sturdy cardboard boxes',
+                            'Fabric of your choice (1-2 yards)',
+                            'Spray adhesive or fabric glue',
+                            'Scissors',
+                            'Ruler and pencil',
+                            'Decorative trim or ribbon (optional)',
+                            'Hot glue gun'
+                        ],
+                        steps: [
+                            'Measure each side of the box and add 2 inches to all measurements.',
+                            'Cut fabric pieces for each side of the box using your measurements.',
+                            'Apply spray adhesive to one side of the box at a time.',
+                            'Carefully place fabric on adhesive, smoothing out wrinkles.',
+                            'Fold excess fabric over the edges and glue inside the box.',
+                            'Repeat for all sides and the bottom of the box.',
+                            'Cut and attach fabric for the inside if desired.',
+                            'Add decorative trim around edges with hot glue for a finished look.'
+                        ],
+                        tips: [
+                            'Choose durable fabric like canvas or denim for longevity',
+                            'Match fabric to your room decor for cohesive storage',
+                            'Add handles by cutting holes and reinforcing with grommets',
+                            'Stack boxes of different sizes for vertical organization'
+                        ]
+                    },
+                    organizer: {
+                        name: 'Desk Drawer Organizer',
+                        difficulty: 'easy',
+                        materials: [
+                            'Cardboard boxes of various sizes',
+                            'Scissors or box cutter',
+                            'Ruler',
+                            'Decorative paper or paint',
+                            'Glue or tape',
+                            'Pencil for marking'
+                        ],
+                        steps: [
+                            'Measure your drawer dimensions and plan compartment sizes.',
+                            'Cut boxes to fit the drawer height (usually 2-3 inches tall).',
+                            'Cut boxes to create compartments of various widths.',
+                            'Cover boxes with decorative paper or paint them.',
+                            'Let paint dry or secure paper with glue.',
+                            'Arrange organizers in the drawer to maximize space.',
+                            'Test the fit and adjust sizes as needed.',
+                            'Add labels to compartments for easy organization.'
+                        ],
+                        tips: [
+                            'Use cereal boxes for thin compartments perfect for pens',
+                            'Shoe boxes work well for larger items',
+                            'Match colors to create a cohesive look',
+                            'Leave some compartments open for flexibility'
+                        ]
+                    },
+                    playhouse: {
+                        name: 'Kids Playhouse',
+                        difficulty: 'hard',
+                        materials: [
+                            'Large cardboard boxes (appliance boxes work best)',
+                            'Box cutter',
+                            'Ruler and pencil',
+                            'Packing tape',
+                            'Paint and brushes',
+                            'Markers',
+                            'Fabric scraps for curtains',
+                            'Hot glue gun'
+                        ],
+                        steps: [
+                            'Plan your house design - sketch it out first.',
+                            'Cut door and window openings in the main box structure.',
+                            'Reinforce corners and seams with packing tape.',
+                            'Create a roof by cutting triangular end pieces and attaching flaps.',
+                            'Tape roof sections securely to the main structure.',
+                            'Cut out additional boxes for additions like chimneys or porches.',
+                            'Paint the exterior in house colors - involve kids in this step!',
+                            'Add details: shutters, door knob, mailbox, flowers using paint or cutouts.',
+                            'Hang fabric curtains in windows using hot glue or tape.',
+                            'Let children personalize with stickers, drawings, and decorations.'
+                        ],
+                        tips: [
+                            'Use multiple boxes connected together for a larger structure',
+                            'Add a "doorbell" made from a bottle cap',
+                            'Create furniture inside using smaller boxes',
+                            'Coat with clear packing tape for increased durability'
+                        ]
+                    }
+                }
+            },
+            tires: {
+                name: 'Old Tires',
+                icon: '🛞',
+                tagline: 'Roll into new possibilities',
+                projects: {
+                    planter: {
+                        name: 'Garden Planter',
+                        difficulty: 'easy',
+                        materials: [
+                            'Old tire (any size)',
+                            'Outdoor paint',
+                            'Paintbrushes',
+                            'Pressure washer or scrub brush',
+                            'Drill with large bit',
+                            'Landscape fabric or plastic sheeting',
+                            'Potting soil',
+                            'Plants or seeds'
+                        ],
+                        steps: [
+                            'Clean the tire thoroughly with pressure washer or scrub brush.',
+                            'Let it dry completely in the sun.',
+                            'Drill 4-6 drainage holes in the bottom of the tire.',
+                            'Paint the tire with outdoor paint - get creative with colors!',
+                            'Let paint dry completely (follow paint instructions).',
+                            'Line the inside with landscape fabric to hold soil.',
+                            'Fill with quality potting soil.',
+                            'Plant flowers, herbs, or vegetables and water well.'
+                        ],
+                        tips: [
+                            'Stack tires for a vertical garden tower',
+                            'Use bright colors to create a fun garden feature',
+                            'Perfect for strawberries, lettuce, or flowers',
+                            'Position in sunny spot and ensure good drainage'
+                        ]
+                    },
+                    ottoman: {
+                        name: 'Outdoor Ottoman',
+                        difficulty: 'hard',
+                        materials: [
+                            'Large tire',
+                            '2 circular plywood pieces (diameter of tire)',
+                            'Rope (50-100 feet, 1/2 inch thick)',
+                            'Hot glue gun and glue sticks',
+                            'Screws and drill',
+                            'Sandpaper',
+                            'Paint or wood stain (optional)',
+                            'Furniture pads for bottom'
+                        ],
+                        steps: [
+                            'Clean the tire thoroughly and let dry.',
+                            'Sand the plywood circles smooth.',
+                            'Screw one plywood circle to the top of the tire securely.',
+                            'Screw the second circle to the bottom.',
+                            'Starting at the center of the top, hot glue the end of the rope.',
+                            'Coil rope tightly in a spiral, gluing as you go.',
+                            'Continue coiling rope around the entire tire and over the sides.',
+                            'Cover the bottom plywood with rope the same way.',
+                            'Trim rope end and glue securely.',
+                            'Attach furniture pads to the bottom to protect floors.'
+                        ],
+                        tips: [
+                            'Use sisal or manila rope for a natural look',
+                            'Add cushion on top for extra comfort',
+                            'Make multiple ottomans in different sizes',
+                            'Seal with outdoor sealant for weather resistance'
+                        ]
+                    },
+                    swing: {
+                        name: 'Tire Swing',
+                        difficulty: 'medium',
+                        materials: [
+                            'Old tire (car tire works best)',
+                            'Heavy-duty rope or chain (rated for weight)',
+                            'Drill with large bit',
+                            'Strong tree branch or swing set frame',
+                            'Carabiners or heavy-duty S-hooks',
+                            'Washers and bolts (if drilling through tire)',
+                            'Pressure washer'
+                        ],
+                        steps: [
+                            'Clean tire thoroughly and let dry.',
+                            'Drill 3-4 drainage holes at the bottom to prevent water accumulation.',
+                            'Choose hanging method: vertical (traditional) or horizontal.',
+                            'For vertical: drill holes and thread rope through, securing with knots.',
+                            'For horizontal: drill 3 evenly spaced holes and attach three ropes.',
+                            'Test rope strength before hanging.',
+                            'Attach to tree branch at least 8 feet high using secure knots.',
+                            'Ensure swing has at least 6 feet clearance all around.',
+                            'Test thoroughly with weights before allowing children to use.'
+                        ],
+                        tips: [
+                            'Inspect branch and rope regularly for safety',
+                            'Add padding around rope contact points to prevent wear',
+                            'Paint tire with fun designs for extra personality',
+                            'Consider adding handles for easier gripping'
+                        ]
+                    }
+                }
+            },
+            cans: {
+                name: 'Tin Cans',
+                icon: '🥫',
+                tagline: 'Metal gets a makeover',
+                projects: {
+                    lantern: {
+                        name: 'Punched Tin Lantern',
+                        difficulty: 'medium',
+                        materials: [
+                            'Clean tin can (remove label)',
+                            'Hammer and various sized nails',
+                            'Marker or pencil',
+                            'Towel',
+                            'Water',
+                            'Freezer',
+                            'Wire for handle',
+                            'Tea light or LED candle',
+                            'Spray paint (optional)'
+                        ],
+                        steps: [
+                            'Remove label and clean can thoroughly.',
+                            'Fill can completely with water and freeze overnight.',
+                            'Draw your design on the outside of the can with marker.',
+                            'Place frozen can on a folded towel to stabilize.',
+                            'Use hammer and nail to punch holes along your design.',
+                            'Let ice melt, then dry the can completely.',
+                            'Spray paint if desired and let dry.',
+                            'Poke two holes near the top rim on opposite sides for handle.',
+                            'Thread wire through holes and twist to create handle.',
+                            'Place candle inside and enjoy the light patterns!'
+                        ],
+                        tips: [
+                            'Ice prevents the can from denting while punching',
+                            'Create star, heart, or geometric patterns',
+                            'Use different nail sizes for varied hole sizes',
+                            'Hang multiple lanterns for outdoor ambiance'
+                        ]
+                    },
+                    pencilholder: {
+                        name: 'Decorative Pencil Holder',
+                        difficulty: 'easy',
+                        materials: [
+                            'Tin cans (various sizes)',
+                            'Decorative paper, fabric, or paint',
+                            'Mod Podge or glue',
+                            'Scissors',
+                            'Ribbon or trim',
+                            'Hot glue gun',
+                            'Sandpaper'
+                        ],
+                        steps: [
+                            'Remove labels and clean cans thoroughly.',
+                            'Sand any sharp edges around the rim.',
+                            'Measure and cut decorative paper to wrap around can.',
+                            'Apply Mod Podge to can and smooth paper around it.',
+                            'Apply another coat of Mod Podge over the paper to seal.',
+                            'Let dry completely.',
+                            'Add ribbon or trim around top and bottom edges with hot glue.',
+                            'Group multiple cans together on a tray for a complete set.'
+                        ],
+                        tips: [
+                            'Use washi tape for a quick and easy decoration',
+                            'Paint with chalkboard paint and label with chalk',
+                            'Glue cans together in a pyramid for stability',
+                            'Add a magnet strip to back for fridge storage'
+                        ]
+                    },
+                    windchime: {
+                        name: 'Wind Chime',
+                        difficulty: 'medium',
+                        materials: [
+                            '5-7 tin cans of various sizes',
+                            'Hammer and nail',
+                            'Fishing line or strong string',
+                            'Wooden hoop or branch (12-18 inches)',
+                            'Beads (optional)',
+                            'Spray paint in various colors',
+                            'Metal washers or old keys for clappers'
+                        ],
+                        steps: [
+                            'Clean all cans and remove labels.',
+                            'Spray paint cans in coordinating colors and let dry.',
+                            'Punch a hole in the center of each can bottom.',
+                            'Punch another hole near the rim of each can.',
+                            'Cut varying lengths of string (12-24 inches).',
+                            'Thread string through bottom hole and tie a washer inside.',
+                            'Thread the other end through the rim hole.',
+                            'Tie all strings to the wooden hoop at different points.',
+                            'Add beads between can and hoop for decoration.',
+                            'Attach hanging string to the hoop and hang outside.'
+                        ],
+                        tips: [
+                            'Different sized cans create different tones',
+                            'Hang where it will catch the breeze',
+                            'Use waterproof paint for longevity',
+                            'Add shells or other found objects for visual interest'
+                        ]
+                    }
+                }
+            },
+            paper: {
+                name: 'Old Paper',
+                icon: '📄',
+                tagline: 'Paper transforms completely',
+                projects: {
+                    beads: {
+                        name: 'Paper Beads Jewelry',
+                        difficulty: 'medium',
+                        materials: [
+                            'Old magazines, newspapers, or colorful paper',
+                            'Scissors or paper cutter',
+                            'Ruler',
+                            'Toothpicks or wooden skewers',
+                            'White glue or Mod Podge',
+                            'Clear nail polish or varnish',
+                            'Jewelry string or wire',
+                            'Clasps and findings'
+                        ],
+                        steps: [
+                            'Cut paper into long triangular strips (1 inch wide at base, 6-8 inches long).',
+                            'Starting at the wide end, wrap paper tightly around toothpick.',
+                            'Apply glue to the last 2 inches and finish rolling.',
+                            'Slide bead off toothpick carefully and let dry.',
+                            'Apply 2-3 coats of clear nail polish or varnish.',
+                            'Let each coat dry completely before adding the next.',
+                            'Thread beads onto jewelry string in desired pattern.',
+                            'Add spacer beads between paper beads if desired.',
+                            'Attach clasp to create necklace, bracelet, or earrings.'
+                        ],
+                        tips: [
+                            'Use glossy magazine pages for vibrant colors',
+                            'Vary triangle sizes for different bead shapes',
+                            'Apply varnish while bead is on toothpick for easier coating',
+                            'Mix with glass or metal beads for professional look'
+                        ]
+                    },
+                    bowls: {
+                        name: 'Papier-Mâché Bowls',
+                        difficulty: 'medium',
+                        materials: [
+                            'Newspaper or magazine pages',
+                            'White flour and water (or Mod Podge)',
+                            'Bowl to use as mold',
+                            'Plastic wrap',
+                            'Scissors',
+                            'Acrylic paint',
+                            'Paintbrushes',
+                            'Clear sealant or varnish'
+                        ],
+                        steps: [
+                            'Cover your mold bowl with plastic wrap.',
+                            'Mix flour and water to create paste (1 part flour to 2 parts water).',
+                            'Tear newspaper into strips about 1 inch wide.',
+                            'Dip strips in paste and remove excess by running between fingers.',
+                            'Layer strips over the outside of the mold bowl, overlapping edges.',
+                            'Apply 4-5 layers, letting each layer dry slightly.',
+                            'Let dry completely (24-48 hours).',
+                            'Carefully remove from mold and peel off plastic wrap.',
+                            'Trim edges with scissors for a clean rim.',
+                            'Paint with acrylic paint in your chosen design.',
+                            'Seal with clear varnish once paint is dry.'
+                        ],
+                        tips: [
+                            'Use balloons as molds for different bowl shapes',
+                            'Add tissue paper for the final layer for color',
+                            'Not suitable for food - use for decorative purposes only',
+                            'Apply multiple coats of sealant for durability'
+                        ]
+                    },
+                    gift: {
+                        name: 'Gift Bags',
+                        difficulty: 'easy',
+                        materials: [
+                            'Old newspaper or magazines',
+                            'Scissors',
+                            'Glue stick or double-sided tape',
+                            'Ruler',
+                            'Ribbon or string for handles',
+                            'Hole punch',
+                            'Decorative stamps or stickers (optional)'
+                        ],
+                        steps: [
+                            'Cut paper to size: 12x15 inches for a medium bag.',
+                            'Fold paper in half lengthwise with the plain side out.',
+                            'Unfold and apply glue to one long edge.',
+                            'Refold and press to create a tube.',
+                            'Fold bottom edge up about 3 inches.',
+                            'Open the bottom and flatten to create a square base.',
+                            'Fold corners to center and glue to seal bottom.',
+                            'Open the bag and gently crease all edges.',
+                            'Punch two holes at top of each side.',
+                            'Thread ribbon through holes to create handles.',
+                            'Decorate with stamps, drawings, or leave as is for vintage look.'
+                        ],
+                        tips: [
+                            'Use colorful magazine pages for vibrant bags',
+                            'Reinforce handles with cardboard strips',
+                            'Add tissue paper inside before gift',
+                            'Make various sizes for different gifts'
+                        ]
+                    }
+                }
+            },
+            pallets: {
+                name: 'Wood Pallets',
+                icon: '🪵',
+                tagline: 'Rustic wood reimagined',
+                projects: {
+                    cofeetable: {
+                        name: 'Coffee Table',
+                        difficulty: 'hard',
+                        materials: [
+                            '2 wooden pallets (same size)',
+                            'Sandpaper (coarse and fine grit)',
+                            'Wood stain or paint',
+                            '4 caster wheels',
+                            'Screws and drill',
+                            'Wood glue',
+                            'Polyurethane sealant',
+                            'Paintbrushes'
+                        ],
+                        steps: [
+                            'Inspect pallets and remove any loose nails or splinters.',
+                            'Sand all surfaces thoroughly, starting with coarse then fine grit.',
+                            'Wipe clean with a damp cloth to remove dust.',
+                            'Stack pallets and secure together with wood glue and screws.',
+                            'Apply wood stain or paint in thin, even coats.',
+                            'Let each coat dry completely (check product instructions).',
+                            'Apply 2-3 coats of polyurethane sealant for protection.',
+                            'Once fully dry, flip table over.',
+                            'Attach caster wheels to each corner using screws.',
+                            'Flip right-side up and your coffee table is ready!'
+                        ],
+                        tips: [
+                            'Choose heat-treated pallets (marked HT) not chemically treated',
+                            'Add glass top for a smoother surface',
+                            'Leave middle section open for storage',
+                            'Use locking casters for stability'
+                        ]
+                    },
+                    garden: {
+                        name: 'Vertical Garden',
+                        difficulty: 'medium',
+                        materials: [
+                            '1 wooden pallet',
+                            'Landscape fabric or weed barrier',
+                            'Staple gun and staples',
+                            'Sandpaper',
+                            'Outdoor wood stain (optional)',
+                            'Potting soil',
+                            'Small plants or herbs',
+                            'Mounting hardware for wall'
+                        ],
+                        steps: [
+                            'Sand the pallet to remove rough spots and splinters.',
+                            'Apply outdoor stain if desired and let dry.',
+                            'Lay pallet flat with the back facing up.',
+                            'Staple landscape fabric to back, bottom, and sides.',
+                            'Flip pallet over so front faces up.',
+                            'Stand pallet upright against a wall.',
+                            'Fill between slats with potting soil, packing firmly.',
+                            'Let soil settle for 24 hours while pallet is flat.',
+                            'Plant small plants or herbs in the spaces between slats.',
+                            'Keep flat for 1-2 weeks for roots to establish.',
+                            'Mount securely to wall or fence in sunny location.'
+                        ],
+                        tips: [
+                            'Perfect for growing herbs, lettuce, and flowers',
+                            'Start with pallet flat to prevent soil falling out',
+                            'Choose shallow-rooted plants for best results',
+                            'Water carefully to avoid run-off'
+                        ]
+                    },
+                    headboard: {
+                        name: 'Rustic Headboard',
+                        difficulty: 'medium',
+                        materials: [
+                            '1-2 wooden pallets (depending on bed size)',
+                            'Sandpaper',
+                            'Wood stain or paint',
+                            'Polyurethane sealant',
+                            'Mounting brackets',
+                            'Screws and drill',
+                            'Level',
+                            'Pencil for marking'
+                        ],
+                        steps: [
+                            'Disassemble pallet carefully, saving all good boards.',
+                            'Sand all boards thoroughly until smooth.',
+                            'Arrange boards to fit your bed width (add or trim as needed).',
+                            'Attach boards to 2-3 horizontal support boards on the back.',
+                            'Screw boards securely to supports.',
+                            'Apply stain or paint to the front and edges.',
+                            'Let dry completely between coats.',
+                            'Apply polyurethane sealant for protection.',
+                            'Mark wall position using level.',
+                            'Attach mounting brackets to headboard.',
+                            'Secure headboard to wall studs for safety.'
+                        ],
+                        tips: [
+                            'Vary board widths for visual interest',
+                            'Add LED strip lights behind for ambiance',
+                            'Distress wood for extra rustic charm',
+                            'Ensure secure wall mounting for safety'
+                        ]
+                    }
+                }
+            }
+        };
+
+        // Generate material cards
+        function generateMaterialCards() {
+            const container = document.getElementById('materialSelection');
+            Object.keys(materials).forEach(key => {
+                const material = materials[key];
+                const card = document.createElement('div');
+                card.className = 'material-card';
+                card.innerHTML = `
+                    <div class="material-icon">${material.icon}</div>
+                    <div class="material-name">${material.name}</div>
+                `;
+                card.onclick = () => showGuide(key);
+                container.appendChild(card);
+            });
+        }
+
+        // Show guide for selected material
+        function showGuide(materialKey) {
+            const material = materials[materialKey];
+            const guideSection = document.getElementById('guideSection');
+            const materialSelection = document.getElementById('materialSelection');
+            
+            // Hide material selection
+            materialSelection.style.display = 'none';
+            
+            // Generate guide content
+            let projectTabs = '';
+            let projectContents = '';
+            let isFirst = true;
+            
+            Object.keys(material.projects).forEach(projectKey => {
+                const project = material.projects[projectKey];
+                projectTabs += `<button class="tab-btn ${isFirst ? 'active' : ''}" onclick="switchProject('${materialKey}', '${projectKey}')">${project.name}</button>`;
+                
+                projectContents += `
+                    <div class="project-content ${isFirst ? 'active' : ''}" id="${projectKey}">
+                        <span class="difficulty ${project.difficulty}">${project.difficulty.toUpperCase()}</span>
+                        
+                        <div class="section">
+                            <h3>Materials Needed</h3>
+                            <ul class="materials-list">
+                                ${project.materials.map(item => `<li>${item}</li>`).join('')}
+                            </ul>
+                        </div>
+                        
+                        <div class="section">
+                            <h3>Step-by-Step Instructions</h3>
+                            <div class="steps-list">
+                                ${project.steps.map((step, index) => `
+                                    <div class="step">
+                                        <span class="step-number">${index + 1}</span>
+                                        <span class="step-content">${step}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                        
+                        <div class="section">
+                            <h3>Pro Tips</h3>
+                            <ul class="tips-list">
+                                ${project.tips.map(tip => `<li>💡 ${tip}</li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                `;
+                
+                isFirst = false;
+            });
+            
+            guideSection.innerHTML = `
+                <div class="guide-header">
+                    <div class="icon">${material.icon}</div>
+                    <div class="guide-title">
+                        <h2>${material.name}</h2>
+                        <p class="tagline">${material.tagline}</p>
+                    </div>
+                </div>
+                
+                <div class="project-tabs">
+                    ${projectTabs}
+                </div>
+                
+                <div id="projectsContainer">
+                    ${projectContents}
+                </div>
+                
+                <button class="back-btn" onclick="goBack()">← Choose Different Material</button>
+            `;
+            
+            guideSection.classList.add('active');
+        }
+
+        // Switch between projects
+        function switchProject(materialKey, projectKey) {
+            // Update active tab
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Update active content
+            document.querySelectorAll('.project-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(projectKey).classList.add('active');
+        }
+
+        // Go back to material selection
+        function goBack() {
+            document.getElementById('guideSection').classList.remove('active');
+            document.getElementById('materialSelection').style.display = 'grid';
+        }
+
+        // Initialize
+        generateMaterialCards();
+    </script>
+</body>
+</html>
